@@ -150,6 +150,31 @@ int main(int argc, char** argv) {
         printf("time_sequential=%.6f s   speedup=%.4f\n", best_seq, speedup);
         printf("max|c_mpi - c_seq|=%.3e   checksum=%.6f\n", max_diff, checksum);
 
+        // Ручной разбор одного элемента: c[0] = сумма строки 0, потому что b[j] = 1.
+        // Строка периодична с периодом 7, 1000 = 7*142 + 6.
+        printf("\nРучная проверка c[0]. A[0,j] = 1 + (j mod 7), b[j] = 1.\n");
+        printf("Один цикл, j = 0..6:\n");
+        double cycle = 0.0;
+        for (int j = 0; j < 7; j++) {
+            double a = aij(0, j);
+            cycle += a * b[j];
+            printf("  j=%d: (1 + %d) * b[%d] = %.0f * %.0f = %.0f\n", j, j, j, a, b[j], a * b[j]);
+        }
+        printf("  сумма цикла = %.0f\n", cycle);
+        const int full = n / 7;
+        double full_sum = full * cycle;
+        printf("Полных циклов: %d / 7 = %d, вклад %d * %.0f = %.0f\n", n, full, full, cycle, full_sum);
+        printf("Хвост, j = %d..%d (остатки снова с 0):\n", full * 7, n - 1);
+        double tail_sum = 0.0;
+        for (int j = full * 7; j < n; j++) {
+            double a = aij(0, j);
+            tail_sum += a * b[j];
+            printf("  j=%d: (1 + %d) * %.0f = %.0f\n", j, j % 7, b[j], a * b[j]);
+        }
+        printf("  сумма хвоста = %.0f\n", tail_sum);
+        printf("c[0] = %.0f + %.0f = %.0f\n", full_sum, tail_sum, full_sum + tail_sum);
+        printf("Сверка: MPI = %.0f, последовательный счёт = %.0f\n", c[0], c_seq[0]);
+
         // Вектор из 1000 чисел периодичен с периодом 7: в каждой строке
         // 142 полных цикла остатков 0..6 (сумма 28 на цикл = 3976) и ещё
         // 6 элементов. Отсюда c[i] зависит только от i mod 7.
