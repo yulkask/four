@@ -1,0 +1,34 @@
+# Стенд лабораторной 6. Клиент mysql и mysqldump — внутри контейнера db.
+name: lab_6
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: lab6_db
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3310:3306"
+    volumes:
+      - ./sql/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./sql/02_backup_user.sql:/docker-entrypoint-initdb.d/02_backup_user.sql:ro
+      - ./scripts:/opt/lab:ro
+      - ./backups/auto:/backup/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: lab6_pma
+    environment:
+      PMA_HOST: db
+      PMA_USER: root
+      PMA_PASSWORD: root
+    ports:
+      - "8083:80"
+    depends_on:
+      - db

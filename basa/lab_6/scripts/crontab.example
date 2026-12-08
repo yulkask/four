@@ -1,0 +1,9 @@
+# Учебное расписание для scripts/backup.sh.
+# Файл лежит на сервере MySQL (в этой работе — в контейнере lab6_db).
+# Установка: crontab /opt/lab/crontab.example
+#
+# Каталог копий: /backup/mysql
+# Срок хранения: 7 суток, лишнее удаляет сам скрипт.
+
+SHELL=/bin/bash
+30 2 * * * /opt/lab/backup.sh >> /backup/mysql/backup.log 2>&1

@@ -1,0 +1,280 @@
+
+======== 1. Данные базы music ========
++-----------+---------------------------+
+| artist_id | artist_name               |
++-----------+---------------------------+
+|         1 | New Order                 |
+|         2 | Nick Cave & The Bad Seeds |
+|         3 | Miles Davis               |
++-----------+---------------------------+
++-----------+----------+-----------------------+
+| artist_id | album_id | album_name            |
++-----------+----------+-----------------------+
+|         1 |        1 | Retro                 |
+|         2 |        1 | Let Love In           |
+|         3 |        1 | Live Around The World |
++-----------+----------+-----------------------+
++-----------+----------+----------+-----------------+----------+
+| artist_id | album_id | track_id | track_name      | time     |
++-----------+----------+----------+-----------------+----------+
+|         1 |        1 |        0 | Blue Monday     | 00:07:29 |
+|         2 |        1 |        0 | Do You Love Me? | 00:05:57 |
+|         3 |        1 |        0 | So What         | 00:09:22 |
++-----------+----------+----------+-----------------+----------+
++-----------+----------+----------+---------------------+
+| artist_id | album_id | track_id | played              |
++-----------+----------+----------+---------------------+
+|         1 |        1 |        0 | 2026-09-01 10:00:00 |
+|         2 |        1 |        0 | 2026-09-02 11:00:00 |
++-----------+----------+----------+---------------------+
+
+======== 2.1. Полный дамп одной базы: music_2026.12.03.11.35.sql ========
+Файл: backups/music_2026.12.03.11.35.sql
+
+--- начало файла (комментарии и версия) ---
+-- MySQL dump 10.13  Distrib 8.0.46, for Linux (aarch64)
+--
+-- Host: localhost    Database: music
+-- ------------------------------------------------------
+-- Server version	8.0.46
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!50503 SET NAMES utf8mb4 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+--
+-- Table structure for table `album`
+--
+
+--- таблица artist целиком: DROP, CREATE, LOCK, INSERT, UNLOCK ---
+DROP TABLE IF EXISTS `artist`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `artist` (
+  `artist_id` int NOT NULL,
+  `artist_name` varchar(128) DEFAULT NULL,
+  PRIMARY KEY (`artist_id`)
+) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `artist`
+--
+
+LOCK TABLES `artist` WRITE;
+/*!40000 ALTER TABLE `artist` DISABLE KEYS */;
+INSERT INTO `artist` VALUES (1,'New Order'),(2,'Nick Cave & The Bad Seeds'),(3,'Miles Davis');
+/*!40000 ALTER TABLE `artist` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--- условные комментарии /*! ... */ ---
+7:/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+8:/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+9:/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+10:/*!50503 SET NAMES utf8mb4 */;
+11:/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+12:/*!40103 SET TIME_ZONE='+00:00' */;
+13:/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+14:/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+15:/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+16:/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+23:/*!40101 SET @saved_cs_client     = @@character_set_client */;
+24:/*!50503 SET character_set_client = utf8mb4 */;
+31:/*!40101 SET character_set_client = @saved_cs_client */;
+38:/*!40000 ALTER TABLE `album` DISABLE KEYS */;
+40:/*!40000 ALTER TABLE `album` ENABLE KEYS */;
+
+======== 2.2. Дамп всех баз ========
+Файл: backups/all_databases.sql
+
+======== 2.3. Дамп таблиц artist и album ========
+Файл: backups/artist_album.sql
+Таблицы в дампе:
+25:CREATE TABLE `artist` (
+49:CREATE TABLE `album` (
+
+======== 2.4. Дамп artist с условием WHERE (имя на N) ========
+Файл: backups/artist_N.sql
+35:-- WHERE:  artist_name LIKE 'N%'
+39:INSERT INTO `artist` VALUES (1,'New Order'),(2,'Nick Cave & The Bad Seeds');
+
+======== 2.5. Дамп только структуры ========
+Файл: backups/music_schema.sql
+
+Размеры, байты:
+    4311 backups/music_2026.12.03.11.35.sql
+    3200 backups/music_schema.sql
+    2697 backups/artist_album.sql
+    1975 backups/artist_N.sql
+ 3865126 backups/all_databases.sql
+ 3877309 total
+
+======== 2.6. Дамп с --add-drop-table --extended-insert --disable-keys ========
+Файл: backups/music_options.sql
+
+--- DISABLE KEYS / ENABLE KEYS (ключ --disable-keys) ---
+38:/*!40000 ALTER TABLE `album` DISABLE KEYS */;
+40:/*!40000 ALTER TABLE `album` ENABLE KEYS */;
+62:/*!40000 ALTER TABLE `artist` DISABLE KEYS */;
+64:/*!40000 ALTER TABLE `artist` ENABLE KEYS */;
+88:/*!40000 ALTER TABLE `played` DISABLE KEYS */;
+90:/*!40000 ALTER TABLE `played` ENABLE KEYS */;
+115:/*!40000 ALTER TABLE `track` DISABLE KEYS */;
+117:/*!40000 ALTER TABLE `track` ENABLE KEYS */;
+
+--- одна многострочная вставка (ключ --extended-insert) ---
+63:INSERT INTO `artist` VALUES (1,'New Order'),(2,'Nick Cave & The Bad Seeds'),(3,'Miles Davis');
+
+--- DROP TABLE (ключ --add-drop-table) ---
+22:DROP TABLE IF EXISTS `album`;
+47:DROP TABLE IF EXISTS `artist`;
+71:DROP TABLE IF EXISTS `played`;
+97:DROP TABLE IF EXISTS `track`;
+
+======== 3.1. Удаление played и восстановление из полного дампа ========
++-----------------+
+| Tables_in_music |
++-----------------+
+| album           |
+| artist          |
+| track           |
++-----------------+
+После восстановления:
++-----------------+
+| Tables_in_music |
++-----------------+
+| album           |
+| artist          |
+| played          |
+| track           |
++-----------------+
++-----------+----------+----------+---------------------+
+| artist_id | album_id | track_id | played              |
++-----------+----------+----------+---------------------+
+|         1 |        1 |        0 | 2026-09-01 10:00:00 |
+|         2 |        1 |        0 | 2026-09-02 11:00:00 |
++-----------+----------+----------+---------------------+
+
+======== 3.2. Восстановление в новую базу music_restore ========
++---------------+------------+------------+
+| TABLE_SCHEMA  | TABLE_NAME | TABLE_ROWS |
++---------------+------------+------------+
+| music         | album      |          3 |
+| music         | artist     |          3 |
+| music         | played     |          2 |
+| music         | track      |          3 |
+| music_restore | album      |          3 |
+| music_restore | artist     |          3 |
+| music_restore | played     |          2 |
+| music_restore | track      |          3 |
++---------------+------------+------------+
++-----------+---------------------------+
+| artist_id | artist_name               |
++-----------+---------------------------+
+|         1 | New Order                 |
+|         2 | Nick Cave & The Bad Seeds |
+|         3 | Miles Davis               |
++-----------+---------------------------+
++-------------+
+| played_rows |
++-------------+
+|           2 |
++-------------+
+
+======== 3.3. Дамп с --databases и восстановление без имени базы ========
+--- заголовок дампа: база указана внутри файла ---
+22:CREATE DATABASE /*!32312 IF NOT EXISTS*/ `music` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
+24:USE `music`;
+Базы после DROP DATABASE music:
++-------------------+
+| Database (music%) |
++-------------------+
+| music_restore     |
++-------------------+
+Базы и строки после mysql < music_with_db.sql (имя базы в команде не указано):
++-------------------+
+| Database (music%) |
++-------------------+
+| music             |
+| music_restore     |
++-------------------+
++-----------+---------------------------+
+| artist_id | artist_name               |
++-----------+---------------------------+
+|         1 | New Order                 |
+|         2 | Nick Cave & The Bad Seeds |
+|         3 | Miles Davis               |
++-----------+---------------------------+
+
+======== 3.4. Изменение строки и возврат значения из дампа ========
++-----------+---------------------------+
+| artist_id | artist_name               |
++-----------+---------------------------+
+|         1 | TEMP NAME                 |
+|         2 | Nick Cave & The Bad Seeds |
+|         3 | Miles Davis               |
++-----------+---------------------------+
+После повторной загрузки полного дампа:
++-----------+---------------------------+
+| artist_id | artist_name               |
++-----------+---------------------------+
+|         1 | New Order                 |
+|         2 | Nick Cave & The Bad Seeds |
+|         3 | Miles Davis               |
++-----------+---------------------------+
+
+======== 4. CHECK TABLE и REPAIR TABLE ========
++--------------+-------+----------+----------+
+| Table        | Op    | Msg_type | Msg_text |
++--------------+-------+----------+----------+
+| music.artist | check | status   | OK       |
+| music.album  | check | status   | OK       |
+| music.track  | check | status   | OK       |
+| music.played | check | status   | OK       |
++--------------+-------+----------+----------+
++--------------+--------+----------+----------+
+| Table        | Op     | Msg_type | Msg_text |
++--------------+--------+----------+----------+
+| music.artist | repair | status   | OK       |
+| music.album  | repair | status   | OK       |
+| music.track  | repair | status   | OK       |
+| music.played | repair | status   | OK       |
++--------------+--------+----------+----------+
+
+======== 5. Автоматическое копирование ========
+total 0
+-rw-r--r-- 1 root root 0 Nov 23 11:35 mysql_old.sql.gz
+Запуск /opt/lab/backup.sh
+Сохранено: /backup/mysql/mysql_2026.12.03.11.35.sql.gz
+Каталог после скрипта (файл старше 7 суток удалён):
+total 856
+-rw-r--r-- 1 root root 874918 Dec  3 11:35 mysql_2026.12.03.11.35.sql.gz
+
+Строка расписания:
+# Учебное расписание для scripts/backup.sh.
+# Файл лежит на сервере MySQL (в этой работе — в контейнере lab6_db).
+# Установка: crontab /opt/lab/crontab.example
+#
+# Каталог копий: /backup/mysql
+# Срок хранения: 7 суток, лишнее удаляет сам скрипт.
+
+SHELL=/bin/bash
+30 2 * * * /opt/lab/backup.sh >> /backup/mysql/backup.log 2>&1
+
+======== Итог ========
+Полный дамп: backups/music_2026.12.03.11.35.sql
+-rw-r--r--@ 1 yulia  staff  3865126 Dec  3 14:35 backups/all_databases.sql
+-rw-r--r--@ 1 yulia  staff     1975 Dec  3 14:35 backups/artist_N.sql
+-rw-r--r--@ 1 yulia  staff     2697 Dec  3 14:35 backups/artist_album.sql
+-rw-r--r--@ 1 yulia  staff   874918 Dec  3 14:35 backups/auto/mysql_2026.12.03.11.35.sql.gz
+-rw-r--r--@ 1 yulia  staff     4311 Dec  3 14:35 backups/music_2026.12.03.11.35.sql
+-rw-r--r--@ 1 yulia  staff     4311 Dec  3 14:35 backups/music_options.sql
+-rw-r--r--@ 1 yulia  staff     3200 Dec  3 14:35 backups/music_schema.sql
+-rw-r--r--@ 1 yulia  staff     4516 Dec  3 14:35 backups/music_with_db.sql
