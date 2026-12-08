@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="TftpLib/TftpLib.csproj" />
+  <Project Path="клиент_докачки/клиент_докачки.csproj" />
+  <Project Path="сервер_генерации/сервер_генерации.csproj" />
+  <Project Path="сервер_докачки/сервер_докачки.csproj" />
+  <Project Path="сервер_страницы/сервер_страницы.csproj" />
+</Solution>

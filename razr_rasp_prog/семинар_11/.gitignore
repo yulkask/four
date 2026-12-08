@@ -1,0 +1,5 @@
+bin/
+obj/
+*.part
+*.part.meta
+проверка_файлы/
