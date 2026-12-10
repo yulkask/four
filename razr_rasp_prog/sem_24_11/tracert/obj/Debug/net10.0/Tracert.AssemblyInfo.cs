@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("tracert")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ae5c5293e74d6b90293a5f1c804e68d467abe9b0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f010187a6a523c615ac9fd517d1102e5efff5a01")]
 [assembly: System.Reflection.AssemblyProductAttribute("tracert")]
 [assembly: System.Reflection.AssemblyTitleAttribute("tracert")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
