@@ -1,0 +1,15 @@
+/Users/yulia/Desktop/four/razr_rasp_prog/семинар_13/клиент/bin/Debug/net10.0/клиент
+/Users/yulia/Desktop/four/razr_rasp_prog/семинар_13/клиент/bin/Debug/net10.0/клиент.deps.json
+/Users/yulia/Desktop/four/razr_rasp_prog/семинар_13/клиент/bin/Debug/net10.0/клиент.runtimeconfig.json
+/Users/yulia/Desktop/four/razr_rasp_prog/семинар_13/клиент/bin/Debug/net10.0/клиент.dll
+/Users/yulia/Desktop/four/razr_rasp_prog/семинар_13/клиент/bin/Debug/net10.0/клиент.pdb
+/Users/yulia/Desktop/four/razr_rasp_prog/семинар_13/клиент/obj/Debug/net10.0/клиент.GeneratedMSBuildEditorConfig.editorconfig
+/Users/yulia/Desktop/four/razr_rasp_prog/семинар_13/клиент/obj/Debug/net10.0/клиент.AssemblyInfoInputs.cache
+/Users/yulia/Desktop/four/razr_rasp_prog/семинар_13/клиент/obj/Debug/net10.0/клиент.AssemblyInfo.cs
+/Users/yulia/Desktop/four/razr_rasp_prog/семинар_13/клиент/obj/Debug/net10.0/клиент.csproj.CoreCompileInputs.cache
+/Users/yulia/Desktop/four/razr_rasp_prog/семинар_13/клиент/obj/Debug/net10.0/клиент.sourcelink.json
+/Users/yulia/Desktop/four/razr_rasp_prog/семинар_13/клиент/obj/Debug/net10.0/клиент.dll
+/Users/yulia/Desktop/four/razr_rasp_prog/семинар_13/клиент/obj/Debug/net10.0/refint/клиент.dll
+/Users/yulia/Desktop/four/razr_rasp_prog/семинар_13/клиент/obj/Debug/net10.0/клиент.pdb
+/Users/yulia/Desktop/four/razr_rasp_prog/семинар_13/клиент/obj/Debug/net10.0/клиент.genruntimeconfig.cache
+/Users/yulia/Desktop/four/razr_rasp_prog/семинар_13/клиент/obj/Debug/net10.0/ref/клиент.dll
