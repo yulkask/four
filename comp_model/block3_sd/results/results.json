@@ -1,0 +1,506 @@
+{
+  "t1": {
+    "N": 100000,
+    "contact_rate": 15.0,
+    "adoption_fraction": 0.02,
+    "q": 0.3,
+    "p": 0.015,
+    "t50_base": 9.84,
+    "share_year5": 0.15364187403848245,
+    "share_year10": 0.5140150343240153,
+    "sensitivity": [
+      {
+        "adoption_fraction": 0.008,
+        "q": 0.12,
+        "t50": 17.080000000000002,
+        "share_year5": 0.09663966107569621
+      },
+      {
+        "adoption_fraction": 0.02,
+        "q": 0.3,
+        "t50": 9.84,
+        "share_year5": 0.15364187403848245
+      },
+      {
+        "adoption_fraction": 0.05,
+        "q": 0.75,
+        "t50": 5.2,
+        "share_year5": 0.4628491069969174
+      }
+    ],
+    "min_p_for_5_years": 0.06932282886900795,
+    "budget_curve": [
+      {
+        "p": 0.005,
+        "t50": 13.56,
+        "share5": 0.055373332115819476
+      },
+      {
+        "p": 0.01,
+        "t50": 11.22,
+        "share5": 0.10643493682234209
+      },
+      {
+        "p": 0.015,
+        "t50": 9.84,
+        "share5": 0.15364187403848245
+      },
+      {
+        "p": 0.03,
+        "t50": 7.5600000000000005,
+        "share5": 0.2758370403183889
+      },
+      {
+        "p": 0.06,
+        "t50": 5.42,
+        "share5": 0.45637324387374795
+      }
+    ],
+    "tornado_base_t50": 9.84,
+    "tornado_low": [
+      10.6,
+      11.36
+    ],
+    "tornado_high": [
+      9.22,
+      8.72
+    ],
+    "plot": "/Users/yulia/Desktop/four/comp_model/block3_sd/results/task01_bass.png",
+    "tornado": "/Users/yulia/Desktop/four/comp_model/block3_sd/results/task01_tornado.png"
+  },
+  "t2": {
+    "target": 60,
+    "shock": "спрос 15 → 20 на неделе 20",
+    "aggressive": [
+      {
+        "name": "розница",
+        "min_inv": 20.0,
+        "max_inv": 130.0,
+        "std_orders": 21.695333599647643
+      },
+      {
+        "name": "опт",
+        "min_inv": 0.0,
+        "max_inv": 240.0,
+        "std_orders": 31.865494225293638
+      },
+      {
+        "name": "дистрибьютор",
+        "min_inv": 0.0,
+        "max_inv": 400.0,
+        "std_orders": 44.98232677643768
+      },
+      {
+        "name": "завод",
+        "min_inv": 0.0,
+        "max_inv": 330.0,
+        "std_orders": 61.4984191305399
+      }
+    ],
+    "smooth": [
+      {
+        "name": "розница",
+        "min_inv": 45.0,
+        "max_inv": 61.953125,
+        "std_orders": 0.8497835216001145
+      },
+      {
+        "name": "опт",
+        "min_inv": 36.875,
+        "max_inv": 70.859375,
+        "std_orders": 2.4509911743957526
+      },
+      {
+        "name": "дистрибьютор",
+        "min_inv": 22.421875,
+        "max_inv": 90.791015625,
+        "std_orders": 5.341471437005992
+      },
+      {
+        "name": "завод",
+        "min_inv": 22.51953125,
+        "max_inv": 96.492919921875,
+        "std_orders": 8.370625096556468
+      }
+    ],
+    "noisy_factory_std_orders": 57.57038749305401,
+    "noisy_retail_std_orders": 23.995431121447584,
+    "tornado_base": 330.0,
+    "tornado_low": [
+      347.87742614746094,
+      260.0,
+      145.0
+    ],
+    "tornado_high": [
+      288.14163041593173,
+      378.0,
+      430.0
+    ],
+    "plot": "/Users/yulia/Desktop/four/comp_model/block3_sd/results/task02_beer.png",
+    "tornado": "/Users/yulia/Desktop/four/comp_model/block3_sd/results/task02_tornado.png"
+  },
+  "t3": {
+    "N": 10000000,
+    "I0": 500,
+    "contact": 8.0,
+    "prob": 0.03,
+    "recovery_days": 10.0,
+    "base": {
+      "R0": 2.4,
+      "peak_I": 2192393.560913025,
+      "peak_day": 73.3,
+      "inflection_day": 60.900000000000006,
+      "final_attack": 0.8792297435628358
+    },
+    "lock": {
+      "R0": 2.4,
+      "peak_I": 242317.25475496048,
+      "peak_day": 44.900000000000006,
+      "inflection_day": 44.900000000000006,
+      "final_attack": 0.17858789395098285
+    },
+    "vacc": {
+      "R0": 2.4,
+      "peak_I": 476338.2471794378,
+      "peak_day": 66.8,
+      "inflection_day": 51.6,
+      "final_attack": 0.19524281544336536
+    },
+    "plot": "/Users/yulia/Desktop/four/comp_model/block3_sd/results/task03_sir.png",
+    "phase": "/Users/yulia/Desktop/four/comp_model/block3_sd/results/task03_phase.png",
+    "tornado": "/Users/yulia/Desktop/four/comp_model/block3_sd/results/task03_tornado.png",
+    "tornado_base": 2.192393560913025,
+    "tornado_low": [
+      1.3975191646493923,
+      1.3975191646493923,
+      1.3983033595924659
+    ],
+    "tornado_high": [
+      2.865630211845714,
+      2.865630211845714,
+      2.863857713753148
+    ]
+  },
+  "t4": {
+    "F0": 10000,
+    "K": 20000,
+    "birth": 0.8,
+    "death": 0.25,
+    "tau": 2,
+    "rows": [
+      {
+        "quota": 0,
+        "final": 13749.999879570021,
+        "catch": 0.0
+      },
+      {
+        "quota": 1000,
+        "final": 11593.646522043995,
+        "catch": 1000.0
+      },
+      {
+        "quota": 1500,
+        "final": 10000.0,
+        "catch": 1500.0
+      },
+      {
+        "quota": 1800,
+        "final": 8400.398907068811,
+        "catch": 1800.0
+      },
+      {
+        "quota": 2200,
+        "final": 2.2413910141578482e-07,
+        "catch": 0.005647353487051523
+      },
+      {
+        "quota": 2500,
+        "final": 1.472464007188441e-14,
+        "catch": 8.089973183094468e-11
+      },
+      {
+        "quota": 4000,
+        "final": 1.4940347541414713e-22,
+        "catch": 3.873173429884602e-18
+      }
+    ],
+    "critical_quota": 2100.0,
+    "best": {
+      "quota": 1997.4358974358975,
+      "final": 5309.784937547732,
+      "catch": 1997.4358974358975
+    },
+    "plot": "/Users/yulia/Desktop/four/comp_model/block3_sd/results/task04_fish.png",
+    "yield_plot": "/Users/yulia/Desktop/four/comp_model/block3_sd/results/task04_yield.png",
+    "tornado": "/Users/yulia/Desktop/four/comp_model/block3_sd/results/task04_tornado.png",
+    "tornado_base": 10000.0,
+    "tornado_low": [
+      1.1018287884140153e-06,
+      11830.127018964262,
+      6182.801697175124
+    ],
+    "tornado_high": [
+      12238.183041354798,
+      7562.121875490706,
+      13052.342233399047
+    ]
+  },
+  "t5": {
+    "rows": [
+      {
+        "capacity": 0,
+        "peak": 1572.4511066275063,
+        "mean_price": 3.2335499141543944,
+        "peak_price": 4.86212403767445
+      },
+      {
+        "capacity": 400,
+        "peak": 1511.165399904516,
+        "mean_price": 3.142269894850706,
+        "peak_price": 4.09544511422652
+      },
+      {
+        "capacity": 1200,
+        "peak": 1486.3429282746818,
+        "mean_price": 3.0382781487451473,
+        "peak_price": 3.8204663175955673
+      },
+      {
+        "capacity": 2500,
+        "peak": 1664.9949520282364,
+        "mean_price": 3.3054155193981365,
+        "peak_price": 6.300305689399123
+      }
+    ],
+    "plot": "/Users/yulia/Desktop/four/comp_model/block3_sd/results/task05_power.png",
+    "tornado": "/Users/yulia/Desktop/four/comp_model/block3_sd/results/task05_tornado.png",
+    "tornado_base": 1486.3429282746818,
+    "tornado_low": [
+      1486.3429282746818,
+      1504.218021223331,
+      1352.8841113286564
+    ],
+    "tornado_high": [
+      1486.3429282746818,
+      1468.6802506431038,
+      1577.894100318036
+    ],
+    "peak_cut_2500": -92.5438454007301
+  },
+  "t6": {
+    "base_car_before": 636205.3429930147,
+    "base_car_end": 591702.5023232837,
+    "base_tcar_end": 34.371810810319054,
+    "roads_car_end": 642893.5908903877,
+    "roads_tcar_end": 25.21229153312464,
+    "no_metro_tcar_end": 36.18218459500475,
+    "braess": {
+      "drivers": 4000,
+      "time_without": 65.0,
+      "time_with": 80.0
+    },
+    "plot": "/Users/yulia/Desktop/four/comp_model/block3_sd/results/task06_city.png",
+    "tornado": "/Users/yulia/Desktop/four/comp_model/block3_sd/results/task06_tornado.png",
+    "tornado_base": 34.371810810319054,
+    "tornado_low": [
+      46.343344930330105,
+      34.371810810319054,
+      33.5964704756211
+    ],
+    "tornado_high": [
+      28.46508477918155,
+      34.371810810319054,
+      35.159583499691244
+    ]
+  },
+  "t7": {
+    "steady": {
+      "min_cash": 800.0,
+      "end_cash": 4400.0,
+      "end_ar": 4500.0
+    },
+    "crisis": {
+      "min_cash": -2050.0,
+      "min_day": 164,
+      "end_cash": -100.0,
+      "end_ar": 9000.0,
+      "end_overdue": 4500.0
+    },
+    "factor": {
+      "min_cash": 800.0,
+      "min_day": 0,
+      "end_cash": 6050.0,
+      "end_ar": 0.0
+    },
+    "plot": "/Users/yulia/Desktop/four/comp_model/block3_sd/results/task07_cash.png",
+    "tornado": "/Users/yulia/Desktop/four/comp_model/block3_sd/results/task07_tornado.png",
+    "tornado_base": -2050.0,
+    "tornado_low": [
+      -6400.0,
+      800.0,
+      -430.0
+    ],
+    "tornado_high": [
+      350.0,
+      -6580.0,
+      -3670.0
+    ]
+  },
+  "t8": {
+    "rows": [
+      {
+        "L": 0.4,
+        "A": 1.4227876732194825e-07,
+        "O": 9.99999996893959,
+        "P": 0.502844816167658,
+        "clear": true
+      },
+      {
+        "L": 0.8,
+        "A": 0.004996473393607087,
+        "O": 9.999168209095506,
+        "P": 1.002849679331598,
+        "clear": true
+      },
+      {
+        "L": 1.2,
+        "A": 5.927218058667172,
+        "O": 9.12984744172321,
+        "P": 1.5130397365024577,
+        "clear": true
+      },
+      {
+        "L": 1.35,
+        "A": 14.86324199465614,
+        "O": 7.805287584737735,
+        "P": 1.822440225088253,
+        "clear": true
+      },
+      {
+        "L": 1.6,
+        "A": 49.6442198335174,
+        "O": 2.5534445403217427,
+        "P": 11.328529277061124,
+        "clear": false
+      },
+      {
+        "L": 2.0,
+        "A": 49.91474061228549,
+        "O": 2.512788911682203,
+        "P": 11.831870342298814,
+        "clear": false
+      }
+    ],
+    "critical_loading": 1.425,
+    "hysteresis_high": {
+      "after_high_A": 49.64441598792918,
+      "after_high_O": 2.553337654492269,
+      "after_return_A": 48.664032505613164,
+      "after_return_O": 2.700395124158015,
+      "clear": false
+    },
+    "hysteresis_safe": {
+      "after_high_A": 0.0018556316090540623,
+      "after_high_O": 9.999691089748953,
+      "after_return_A": 1.637720197643655e-11,
+      "after_return_O": 9.999999999996424,
+      "clear": true
+    },
+    "plot": "/Users/yulia/Desktop/four/comp_model/block3_sd/results/task08_lake.png",
+    "tornado": "/Users/yulia/Desktop/four/comp_model/block3_sd/results/task08_tornado.png",
+    "tornado_base": 9.12984744172321,
+    "tornado_low": [
+      9.976381809038143,
+      9.141960757470827,
+      9.199446222786568
+    ],
+    "tornado_high": [
+      5.460793082331525,
+      9.118142336352935,
+      9.075804704747789
+    ]
+  },
+  "t9": {
+    "required": 70,
+    "rows": [
+      {
+        "hire": 10,
+        "S3": 25.622650351286257,
+        "W3": 2.7289979474661097,
+        "burn3": 34.51741408168173,
+        "Send": 14.783917631673658,
+        "Wend": 3.0
+      },
+      {
+        "hire": 25,
+        "S3": 41.84517440482111,
+        "W3": 1.6973381087041415,
+        "burn3": 31.486919502243953,
+        "Send": 116.27565181115234,
+        "Wend": 0.6057254578328988
+      },
+      {
+        "hire": 40,
+        "S3": 58.52530405919844,
+        "W3": 1.221980522733129,
+        "burn3": 27.967809267776506,
+        "Send": 184.65925654606872,
+        "Wend": 0.3814222927430892
+      },
+      {
+        "hire": 55,
+        "S3": 75.31176833676055,
+        "W3": 0.9526354933556991,
+        "burn3": 24.329230322970208,
+        "Send": 247.5662645098812,
+        "Wend": 0.2845609292962144
+      }
+    ],
+    "best": {
+      "hire": 44.0,
+      "S3": 63.00647158147086,
+      "W3": 1.136456852094475,
+      "burn3": 26.993821090332332
+    },
+    "plot": "/Users/yulia/Desktop/four/comp_model/block3_sd/results/task09_staff.png",
+    "tornado": "/Users/yulia/Desktop/four/comp_model/block3_sd/results/task09_tornado.png",
+    "tornado_base": 1.221980522733129,
+    "tornado_low": [
+      1.4374317724425345,
+      1.0977536155713086,
+      0.839222014065988
+    ],
+    "tornado_high": [
+      1.061917402158828,
+      1.3898335638754924,
+      1.6898926271913215
+    ]
+  },
+  "t10": {
+    "base": {
+      "Y0": 100.0,
+      "Y8": 103.70324270137024,
+      "i8": 4.925810675342561,
+      "Y_eq": 103.7037037037037,
+      "i_eq": 4.925925925925924,
+      "M0": 40.0,
+      "M1": 42.0,
+      "A": 70.0
+    },
+    "plus10_Y8": 107.40648540274049,
+    "plot": "/Users/yulia/Desktop/four/comp_model/block3_sd/results/task10_islm.png",
+    "tornado": "/Users/yulia/Desktop/four/comp_model/block3_sd/results/task10_tornado.png",
+    "tornado_base": 103.70324270137024,
+    "tornado_low": [
+      102.96259416109619,
+      103.69627866213632,
+      103.63024904531251
+    ],
+    "tornado_high": [
+      104.4438912416443,
+      103.70369741349518,
+      103.7499904
+    ],
+    "lambda": 0.05
+  }
+}
