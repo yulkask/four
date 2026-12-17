@@ -1,0 +1,426 @@
+ Network lab_7_default Creating 
+ Network lab_7_default Created 
+ Container lab7_db Creating 
+ Container lab7_db Created 
+ Container lab7_pma Creating 
+ Container lab7_pma Created 
+ Container lab7_db Starting 
+ Container lab7_db Started 
+ Container lab7_pma Starting 
+ Container lab7_pma Started 
+
+======== 1.1. Версия и плагин partition ========
++-----------+
+| VERSION() |
++-----------+
+| 8.0.46    |
++-----------+
++----------------------------------+----------+--------------------+---------+---------+
+| Name                             | Status   | Type               | Library | License |
++----------------------------------+----------+--------------------+---------+---------+
+| binlog                           | ACTIVE   | STORAGE ENGINE     | NULL    | GPL     |
+| mysql_native_password            | ACTIVE   | AUTHENTICATION     | NULL    | GPL     |
+| sha256_password                  | ACTIVE   | AUTHENTICATION     | NULL    | GPL     |
+| caching_sha2_password            | ACTIVE   | AUTHENTICATION     | NULL    | GPL     |
+| sha2_cache_cleaner               | ACTIVE   | AUDIT              | NULL    | GPL     |
+| daemon_keyring_proxy_plugin      | ACTIVE   | DAEMON             | NULL    | GPL     |
+| CSV                              | ACTIVE   | STORAGE ENGINE     | NULL    | GPL     |
+| MEMORY                           | ACTIVE   | STORAGE ENGINE     | NULL    | GPL     |
+| InnoDB                           | ACTIVE   | STORAGE ENGINE     | NULL    | GPL     |
+| INNODB_TRX                       | ACTIVE   | INFORMATION SCHEMA | NULL    | GPL     |
+| INNODB_CMP                       | ACTIVE   | INFORMATION SCHEMA | NULL    | GPL     |
+| INNODB_CMP_RESET                 | ACTIVE   | INFORMATION SCHEMA | NULL    | GPL     |
+| INNODB_CMPMEM                    | ACTIVE   | INFORMATION SCHEMA | NULL    | GPL     |
+| INNODB_CMPMEM_RESET              | ACTIVE   | INFORMATION SCHEMA | NULL    | GPL     |
+| INNODB_CMP_PER_INDEX             | ACTIVE   | INFORMATION SCHEMA | NULL    | GPL     |
+| INNODB_CMP_PER_INDEX_RESET       | ACTIVE   | INFORMATION SCHEMA | NULL    | GPL     |
+| INNODB_BUFFER_PAGE               | ACTIVE   | INFORMATION SCHEMA | NULL    | GPL     |
+| INNODB_BUFFER_PAGE_LRU           | ACTIVE   | INFORMATION SCHEMA | NULL    | GPL     |
+| INNODB_BUFFER_POOL_STATS         | ACTIVE   | INFORMATION SCHEMA | NULL    | GPL     |
+| INNODB_TEMP_TABLE_INFO           | ACTIVE   | INFORMATION SCHEMA | NULL    | GPL     |
+| INNODB_METRICS                   | ACTIVE   | INFORMATION SCHEMA | NULL    | GPL     |
+| INNODB_FT_DEFAULT_STOPWORD       | ACTIVE   | INFORMATION SCHEMA | NULL    | GPL     |
+| INNODB_FT_DELETED                | ACTIVE   | INFORMATION SCHEMA | NULL    | GPL     |
+| INNODB_FT_BEING_DELETED          | ACTIVE   | INFORMATION SCHEMA | NULL    | GPL     |
+| INNODB_FT_CONFIG                 | ACTIVE   | INFORMATION SCHEMA | NULL    | GPL     |
+| INNODB_FT_INDEX_CACHE            | ACTIVE   | INFORMATION SCHEMA | NULL    | GPL     |
+| INNODB_FT_INDEX_TABLE            | ACTIVE   | INFORMATION SCHEMA | NULL    | GPL     |
+| INNODB_TABLES                    | ACTIVE   | INFORMATION SCHEMA | NULL    | GPL     |
+| INNODB_TABLESTATS                | ACTIVE   | INFORMATION SCHEMA | NULL    | GPL     |
+| INNODB_INDEXES                   | ACTIVE   | INFORMATION SCHEMA | NULL    | GPL     |
+| INNODB_TABLESPACES               | ACTIVE   | INFORMATION SCHEMA | NULL    | GPL     |
+| INNODB_COLUMNS                   | ACTIVE   | INFORMATION SCHEMA | NULL    | GPL     |
+| INNODB_VIRTUAL                   | ACTIVE   | INFORMATION SCHEMA | NULL    | GPL     |
+| INNODB_CACHED_INDEXES            | ACTIVE   | INFORMATION SCHEMA | NULL    | GPL     |
+| INNODB_SESSION_TEMP_TABLESPACES  | ACTIVE   | INFORMATION SCHEMA | NULL    | GPL     |
+| MyISAM                           | ACTIVE   | STORAGE ENGINE     | NULL    | GPL     |
+| MRG_MYISAM                       | ACTIVE   | STORAGE ENGINE     | NULL    | GPL     |
+| PERFORMANCE_SCHEMA               | ACTIVE   | STORAGE ENGINE     | NULL    | GPL     |
+| TempTable                        | ACTIVE   | STORAGE ENGINE     | NULL    | GPL     |
+| ARCHIVE                          | ACTIVE   | STORAGE ENGINE     | NULL    | GPL     |
+| BLACKHOLE                        | ACTIVE   | STORAGE ENGINE     | NULL    | GPL     |
+| FEDERATED                        | DISABLED | STORAGE ENGINE     | NULL    | GPL     |
+| ndbcluster                       | DISABLED | STORAGE ENGINE     | NULL    | GPL     |
+| ndbinfo                          | DISABLED | STORAGE ENGINE     | NULL    | GPL     |
+| ndb_transid_mysql_connection_map | DISABLED | INFORMATION SCHEMA | NULL    | GPL     |
+| ngram                            | ACTIVE   | FTPARSER           | NULL    | GPL     |
+| mysqlx_cache_cleaner             | ACTIVE   | AUDIT              | NULL    | GPL     |
+| mysqlx                           | ACTIVE   | DAEMON             | NULL    | GPL     |
++----------------------------------+----------+--------------------+---------+---------+
+
+======== 1.2–1.3. База partition_lab, разделов ещё нет ========
++-------------------------+
+| Tables_in_partition_lab |
++-------------------------+
+| catalogs                |
+| products                |
+| t1                      |
+| tbl                     |
+| tbl_key                 |
+| users                   |
++-------------------------+
++----------------+------------+
+| PARTITION_NAME | TABLE_NAME |
++----------------+------------+
+| p3             | catalogs   |
+| p2             | catalogs   |
+| p1             | catalogs   |
+| p0             | catalogs   |
+| third          | products   |
+| second         | products   |
+| first          | products   |
+| year2          | t1         |
+| year1          | t1         |
+| year0          | t1         |
+| p5             | tbl        |
+| p4             | tbl        |
+| p3             | tbl        |
+| p2             | tbl        |
+| p1             | tbl        |
+| p0             | tbl        |
+| p3             | tbl_key    |
+| p2             | tbl_key    |
+| p1             | tbl_key    |
+| p0             | tbl_key    |
+| m_ya           | users      |
+| a_l            | users      |
++----------------+------------+
+
+======== 2.1. Данные catalogs (три раздела и MAXVALUE — определение в sql/01_schema.sql) ========
++------------+-----------------------------------------+
+| id_catalog | name                                    |
++------------+-----------------------------------------+
+|          1 | Процессоры                              |
+|          2 | Материнские платы                       |
+|          3 | Видеоадаптеры                           |
+|          4 | Жесткие диски                           |
+|          5 | Оперативная память                      |
+|          6 | Периферия                               |
+|          7 | Карты оплаты                            |
+|          8 | Сетевое оборудование                    |
++------------+-----------------------------------------+
+
+======== 2.2. Распределение по разделам и отсечение ========
++------------+-----------------------------------+
+| id_catalog | name                              |
++------------+-----------------------------------+
+|          1 | Процессоры                        |
+|          2 | Материнские платы                 |
+|          3 | Видеоадаптеры                     |
++------------+-----------------------------------+
++------------+-------------------------------------+
+| id_catalog | name                                |
++------------+-------------------------------------+
+|          4 | Жесткие диски                       |
+|          5 | Оперативная память                  |
+|          6 | Периферия                           |
++------------+-------------------------------------+
++------------+-----------------------------------------+
+| id_catalog | name                                    |
++------------+-----------------------------------------+
+|          7 | Карты оплаты                            |
+|          8 | Сетевое оборудование                    |
++------------+-----------------------------------------+
++----+-------------+----------+------------+-------+---------------+---------+---------+-------+------+----------+-------+
+| id | select_type | table    | partitions | type  | possible_keys | key     | key_len | ref   | rows | filtered | Extra |
++----+-------------+----------+------------+-------+---------------+---------+---------+-------+------+----------+-------+
+|  1 | SIMPLE      | catalogs | p1         | const | PRIMARY       | PRIMARY | 4       | const |    1 |   100.00 | NULL  |
++----+-------------+----------+------------+-------+---------------+---------+---------+-------+------+----------+-------+
++------------------------+---------+----------+----------+
+| Table                  | Op      | Msg_type | Msg_text |
++------------------------+---------+----------+----------+
+| partition_lab.catalogs | analyze | status   | OK       |
++------------------------+---------+----------+----------+
++----------------+------------------+----------------------+-----------------------+------------+
+| PARTITION_NAME | PARTITION_METHOD | PARTITION_EXPRESSION | PARTITION_DESCRIPTION | TABLE_ROWS |
++----------------+------------------+----------------------+-----------------------+------------+
+| p0             | RANGE            | `id_catalog`         | 4                     |          3 |
+| p1             | RANGE            | `id_catalog`         | 7                     |          3 |
+| p2             | RANGE            | `id_catalog`         | 10                    |          2 |
+| p3             | RANGE            | `id_catalog`         | MAXVALUE              |          0 |
++----------------+------------------+----------------------+-----------------------+------------+
+
+======== 2.3. Вставка id_catalog = 10 в таблицу без подходящего раздела ========
+Сначала таблица как в п. 2.1: последний раздел p2 < 10, MAXVALUE нет.
+ERROR 1526 (HY000) at line 1: Table has no partition for value 10
+код возврата mysql: 1
+
+======== 2.4. Пересоздание с MAXVALUE, значение 10 попадает в p3 ========
++------------+-----------------------------------------------+
+| id_catalog | name                                          |
++------------+-----------------------------------------------+
+|         10 | Программное обеспечение                       |
++------------+-----------------------------------------------+
+
+======== 2.5. RANGE по YEAR(putdate) ========
++----+---------------------------+------------+
+| id | fio                       | putdate    |
++----+---------------------------+------------+
+|  1 | Тимирязев В.К.            | 1972-12-02 |
+|  2 | Малышев Ю.Г.              | 1976-06-24 |
+|  3 | Абрамов К.Т.              | 1968-10-24 |
++----+---------------------------+------------+
++----+-------------------------+------------+
+| id | fio                     | putdate    |
++----+-------------------------+------------+
+|  4 | Ганюшкин В.В.           | 1986-12-07 |
++----+-------------------------+------------+
+
+======== 2.6. Первичный ключ без столбца секционирования ========
+ERROR 1503 (HY000) at line 2: A PRIMARY KEY must include all columns in the table's partitioning function (prefixed columns are not considered).
+код возврата mysql: 1
+
+======== 3.1. LIST по id_catalog ========
++------------+-------------------+----------+------------+
+| id_product | name              | price    | id_catalog |
++------------+-------------------+----------+------------+
+|          1 | CPU Intel Core i7 | 35000.00 |          1 |
+|          2 | Плата ASUS        | 15000.00 |          2 |
+|          4 | HDD 2 ТБ          |  7000.00 |          4 |
++------------+-------------------+----------+------------+
++------------+-----------------------------+----------+------------+
+| id_product | name                        | price    | id_catalog |
++------------+-----------------------------+----------+------------+
+|          3 | Видеокарта NVIDIA           | 80000.00 |          3 |
+|          5 | ОЗУ DDR4                    |  6000.00 |          5 |
+|          8 | Коммутатор                  | 12000.00 |          8 |
++------------+-----------------------------+----------+------------+
++------------+----------------------+---------+------------+
+| id_product | name                 | price   | id_catalog |
++------------+----------------------+---------+------------+
+|          6 | Мышь                 | 1500.00 |          6 |
+|          7 | Клавиатура           | 2500.00 |          7 |
++------------+----------------------+---------+------------+
+
+======== 3.2. LIST по ASCII: прямой вызов запрещён ========
+ERROR 1564 (HY000) at line 2: This partition function is not allowed
+код возврата mysql: 1
+
+======== 3.2. Что ASCII() видит в utf8mb4 и в cp1251 ========
++--------+--------+--------+---------+------------+-----------+-------+-------+-------+--------+
+| a_utf8 | l_utf8 | m_utf8 | ya_utf8 | empty_code | null_code | hex_a | ord_a | ord_m | ord_ya |
++--------+--------+--------+---------+------------+-----------+-------+-------+-------+--------+
+|    208 |    208 |    208 |     208 |          0 |      NULL | D090  | 53392 | 53404 |  53423 |
++--------+--------+--------+---------+------------+-----------+-------+-------+-------+--------+
++------+------+------+-------+-------+
+| a_cp | l_cp | m_cp | ya_cp | yo_cp |
++------+------+------+-------+-------+
+|  192 |  203 |  204 |   223 |   168 |
++------+------+------+-------+-------+
+
+======== 3.2. Рабочая таблица users (хранимый код буквы, cp1251) ========
++---------+------------------+--------------+------------+-------+-------+------+---------+--------------+
+| id_user | surname          | name         | patronymic | phone | email | url  | status  | surname_code |
++---------+------------------+--------------+------------+-------+-------+------+---------+--------------+
+|       1 | Абрамов          | Кирилл       | NULL       | NULL  | NULL  | NULL | active  |          192 |
+|       2 | Ганюшкин         | Виктор       | NULL       | NULL  | NULL  | NULL | passive |          195 |
+|       3 | Ёлкин            | Пётр         | NULL       | NULL  | NULL  | NULL | gold    |          168 |
++---------+------------------+--------------+------------+-------+-------+------+---------+--------------+
++---------+--------------------+----------------+------------+-------+-------+------+--------+--------------+
+| id_user | surname            | name           | patronymic | phone | email | url  | status | surname_code |
++---------+--------------------+----------------+------------+-------+-------+------+--------+--------------+
+|       4 | Малышев            | Юрий           | NULL       | NULL  | NULL  | NULL | active |          204 |
+|       5 | Тимирязев          | Василий        | NULL       | NULL  | NULL  | NULL | lock   |          210 |
+|       6 | Яковлев            | Игорь          | NULL       | NULL  | NULL  | NULL | active |          223 |
++---------+--------------------+----------------+------------+-------+-------+------+--------+--------------+
+
+======== 3.2. Пустая фамилия ========
+ERROR 1526 (HY000) at line 1: Table has no partition for value 0
+код возврата mysql: 1
+
+======== 4.1. HASH по месяцу ========
++-------------------+---------+----------+----------+
+| Table             | Op      | Msg_type | Msg_text |
++-------------------+---------+----------+----------+
+| partition_lab.tbl | analyze | status   | OK       |
++-------------------+---------+----------+----------+
++----------------+------------+
+| PARTITION_NAME | TABLE_ROWS |
++----------------+------------+
+| p0             |          1 |
+| p1             |          1 |
+| p2             |          1 |
+| p3             |          1 |
+| p4             |          1 |
+| p5             |          1 |
++----------------+------------+
++----------------+------------+
+| PARTITION_NAME | TABLE_ROWS |
++----------------+------------+
+| p0             |          1 |
+| p1             |          1 |
+| p2             |          1 |
+| p3             |          1 |
+| p4             |          1 |
+| p5             |          1 |
++----------------+------------+
+
+======== 4.2. KEY по первичному ключу, 24 строки ========
++-----------------------+---------+----------+----------+
+| Table                 | Op      | Msg_type | Msg_text |
++-----------------------+---------+----------+----------+
+| partition_lab.tbl_key | analyze | status   | OK       |
++-----------------------+---------+----------+----------+
++----------------+------------+
+| PARTITION_NAME | TABLE_ROWS |
++----------------+------------+
+| p0             |          6 |
+| p1             |          6 |
+| p2             |          6 |
+| p3             |          6 |
++----------------+------------+
+
+======== 5. Управление разделами на catalogs без MAXVALUE ========
++------------+----------------+
+| id_catalog | name           |
++------------+----------------+
+|         11 | Монитор        |
+|         12 | Корпус         |
++------------+----------------+
++------------+-----------------------------------------+
+| id_catalog | name                                    |
++------------+-----------------------------------------+
+|          1 | Процессоры                              |
+|          2 | Материнские платы                       |
+|          3 | Видеоадаптеры                           |
+|          4 | Жесткие диски                           |
+|          5 | Оперативная память                      |
+|          6 | Периферия                               |
+|          7 | Карты оплаты                            |
+|          8 | Сетевое оборудование                    |
++------------+-----------------------------------------+
++------------+
+| id_11_left |
++------------+
+|          0 |
++------------+
++------------+-----------------------------------------+
+| id_catalog | name                                    |
++------------+-----------------------------------------+
+|          4 | Жесткие диски                           |
+|          5 | Оперативная память                      |
+|          6 | Периферия                               |
+|          7 | Карты оплаты                            |
+|          8 | Сетевое оборудование                    |
++------------+-----------------------------------------+
++------------------------+---------+----------+----------+
+| Table                  | Op      | Msg_type | Msg_text |
++------------------------+---------+----------+----------+
+| partition_lab.catalogs | analyze | status   | OK       |
++------------------------+---------+----------+----------+
++----------------+-----------------------+------------+
+| PARTITION_NAME | PARTITION_DESCRIPTION | TABLE_ROWS |
++----------------+-----------------------+------------+
+| p0_1           | 7                     |          3 |
+| p2             | 10                    |          2 |
++----------------+-----------------------+------------+
++------------+-----------------------------------------+
+| id_catalog | name                                    |
++------------+-----------------------------------------+
+|          4 | Жесткие диски                           |
+|          5 | Оперативная память                      |
+|          6 | Периферия                               |
+|          7 | Карты оплаты                            |
+|          8 | Сетевое оборудование                    |
++------------+-----------------------------------------+
+
+======== 5.5. EXCHANGE PARTITION ========
+ERROR 1737 (HY000) at line 5: Found a row that does not match the partition
+код возврата mysql: 1
++----------+------------+-----------------------------------------+
+| src      | id_catalog | name                                    |
++----------+------------+-----------------------------------------+
+| catalogs |          4 | Жесткие диски                           |
+| catalogs |          5 | Оперативная память                      |
+| catalogs |          6 | Периферия                               |
+| catalogs |          9 | Обмен                                   |
+| exchange |          7 | Карты оплаты                            |
+| exchange |          8 | Сетевое оборудование                    |
++----------+------------+-----------------------------------------+
+
+======== 6. Файлы .ibd ========
+-rw-r----- 1 mysql mysql 114688 Dec 17 13:28 catalogs#p#p0_1.ibd
+-rw-r----- 1 mysql mysql 114688 Dec 17 13:28 catalogs#p#p2.ibd
+-rw-r----- 1 mysql mysql 114688 Dec 17 13:28 catalogs_exchange.ibd
+-rw-r----- 1 mysql mysql 114688 Dec 17 13:27 products#p#first.ibd
+-rw-r----- 1 mysql mysql 114688 Dec 17 13:27 products#p#second.ibd
+-rw-r----- 1 mysql mysql 114688 Dec 17 13:27 products#p#third.ibd
+-rw-r----- 1 mysql mysql 114688 Dec 17 13:27 t1#p#year0.ibd
+-rw-r----- 1 mysql mysql 114688 Dec 17 13:27 t1#p#year1.ibd
+-rw-r----- 1 mysql mysql 114688 Dec 17 13:27 t1#p#year2.ibd
+-rw-r----- 1 mysql mysql 114688 Dec 17 13:27 tbl#p#p0.ibd
+-rw-r----- 1 mysql mysql 114688 Dec 17 13:27 tbl#p#p1.ibd
+-rw-r----- 1 mysql mysql 114688 Dec 17 13:27 tbl#p#p2.ibd
+-rw-r----- 1 mysql mysql 114688 Dec 17 13:27 tbl#p#p3.ibd
+-rw-r----- 1 mysql mysql 114688 Dec 17 13:27 tbl#p#p4.ibd
+-rw-r----- 1 mysql mysql 114688 Dec 17 13:27 tbl#p#p5.ibd
+-rw-r----- 1 mysql mysql 114688 Dec 17 13:27 tbl_key#p#p0.ibd
+-rw-r----- 1 mysql mysql 114688 Dec 17 13:27 tbl_key#p#p1.ibd
+-rw-r----- 1 mysql mysql 114688 Dec 17 13:27 tbl_key#p#p2.ibd
+-rw-r----- 1 mysql mysql 114688 Dec 17 13:27 tbl_key#p#p3.ibd
+-rw-r----- 1 mysql mysql 114688 Dec 17 13:27 users#p#a_l.ibd
+-rw-r----- 1 mysql mysql 114688 Dec 17 13:27 users#p#m_ya.ibd
+
+======== 7.1. Внешний ключ на секционированной таблице ========
+ERROR 1506 (HY000) at line 3: Foreign keys are not yet supported in conjunction with partitioning
+код возврата mysql: 1
+
+======== 7.2. FULLTEXT на секционированной таблице ========
+ERROR 1214 (HY000) at line 2: The used table type doesn't support FULLTEXT indexes
+код возврата mysql: 1
+
+======== 7.3. Повтор ограничения первичного ключа ========
+ERROR 1503 (HY000) at line 2: A PRIMARY KEY must include all columns in the table's partitioning function (prefixed columns are not considered).
+код возврата mysql: 1
+
+======== 8. SUBSTRING в выражении секционирования ========
+ERROR 1564 (HY000) at line 2: This partition function is not allowed
+код возврата mysql: 1
+
+======== Сводка разделов ========
++------------+----------------+------------------+----------------------+--------------------------------------------------------------------------------------+------------+
+| TABLE_NAME | PARTITION_NAME | PARTITION_METHOD | PARTITION_EXPRESSION | PARTITION_DESCRIPTION                                                                | TABLE_ROWS |
++------------+----------------+------------------+----------------------+--------------------------------------------------------------------------------------+------------+
+| catalogs   | p0_1           | RANGE            | `id_catalog`         | 7                                                                                    |          3 |
+| catalogs   | p2             | RANGE            | `id_catalog`         | 10                                                                                   |          0 |
+| products   | first          | LIST             | `id_catalog`         | 1,2,4                                                                                |          3 |
+| products   | second         | LIST             | `id_catalog`         | 3,5,8                                                                                |          3 |
+| products   | third          | LIST             | `id_catalog`         | 6,7,9,10                                                                             |          2 |
+| t1         | year0          | RANGE            | year(`putdate`)      | 1981                                                                                 |          3 |
+| t1         | year1          | RANGE            | year(`putdate`)      | 2001                                                                                 |          1 |
+| t1         | year2          | RANGE            | year(`putdate`)      | MAXVALUE                                                                             |          0 |
+| tbl        | p0             | HASH             | month(`tr_date`)     | NULL                                                                                 |          1 |
+| tbl        | p1             | HASH             | month(`tr_date`)     | NULL                                                                                 |          1 |
+| tbl        | p2             | HASH             | month(`tr_date`)     | NULL                                                                                 |          1 |
+| tbl        | p3             | HASH             | month(`tr_date`)     | NULL                                                                                 |          1 |
+| tbl        | p4             | HASH             | month(`tr_date`)     | NULL                                                                                 |          1 |
+| tbl        | p5             | HASH             | month(`tr_date`)     | NULL                                                                                 |          1 |
+| tbl_key    | p0             | KEY              | `id`                 | NULL                                                                                 |          6 |
+| tbl_key    | p1             | KEY              | `id`                 | NULL                                                                                 |          6 |
+| tbl_key    | p2             | KEY              | `id`                 | NULL                                                                                 |          6 |
+| tbl_key    | p3             | KEY              | `id`                 | NULL                                                                                 |          6 |
+| users      | a_l            | LIST             | `surname_code`       | 192,193,194,195,196,197,168,198,199,200,201,202,203                                  |          3 |
+| users      | m_ya           | LIST             | `surname_code`       | NULL,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223 |          3 |
++------------+----------------+------------------+----------------------+--------------------------------------------------------------------------------------+------------+
+
+Готово.

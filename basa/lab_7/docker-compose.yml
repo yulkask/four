@@ -1,0 +1,29 @@
+# Стенд лабораторной 7. Клиент mysql — внутри контейнера db.
+name: lab_7
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: lab7_db
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3311:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: lab7_pma
+    environment:
+      PMA_HOST: db
+      PMA_USER: root
+      PMA_PASSWORD: root
+    ports:
+      - "8084:80"
+    depends_on:
+      - db
