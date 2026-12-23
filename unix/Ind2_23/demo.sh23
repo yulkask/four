@@ -1,0 +1,39 @@
+# Запуск из каталога проекта командой ./shell23 demo.sh23
+pwd
+echo "Домашний каталог: $HOME"
+free
+ps | head -n 6
+cat /etc/passwd | grep root | nl
+seq 1 15 | tail -n 3
+
+# Удаляем только объекты, созданные при успешном mkdir.
+if mkdir demo23
+then
+    if cd demo23
+    then
+        pwd
+        export ITEM="пример файла"
+        if touch "$ITEM"
+        then
+            ls -lai
+            while test -f "$ITEM"
+            do
+                echo "Удаляем $ITEM"
+                if rm "$ITEM"
+                then
+                    echo "Файл удалён"
+                else
+                    exit
+                fi
+            done
+        fi
+        if cd ..
+        then
+            rmdir demo23
+        fi
+    fi
+else
+    echo "Не удалось создать demo23, пропускаем пример с файлами"
+fi
+cd
+pwd
